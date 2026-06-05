@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Experimental Plant LATAM — Maquinaria Industrial Rusa</title>
+<meta name="description" content="Representante oficial para Latinoamérica de НПО Экспериментальный завод. Equipos de extracción de piedra desde 1992."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700&family=Barlow+Condensed:wght@400;600;700&family=PT+Serif:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --bg:#f2f6fb;
+  --bg2:#e8eef6;
+  --white:#ffffff;
+  --blue:#1a7dc8;
+  --blue-dark:#1260a0;
+  --blue-nav:#1e8cd8;
+  --blue-light:#3aaae8;
+  --blue-pale:#d6eaf8;
+  --red:#c0191e;
+  --red-bright:#e02020;
+  --text:#1a2533;
+  --text2:#3a4a5c;
+  --text3:#6a7e94;
+  --border:#d0dcea;
+  --border-blue:rgba(26,124,200,0.2);
+  --card:#ffffff;
+  --card2:#f7fafd;
+  --shadow:0 2px 16px rgba(26,96,160,0.10);
+  --shadow-lg:0 8px 36px rgba(26,96,160,0.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* ═══ LANG BAR ═══ */
+#lang-bar{
+  background:var(--blue-dark);
+  padding:6px 28px;position:fixed;top:0;left:0;right:0;z-index:1001;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.lang-left{display:flex;align-items:center;gap:8px;}
+.lang-left-txt{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.6);text-transform:uppercase;}
+.lang-right{display:flex;gap:4px;}
+.lang-btn{
+  background:transparent;border:1px solid rgba(255,255,255,0.25);
+  color:rgba(255,255,255,0.7);padding:3px 11px;border-radius:2px;cursor:pointer;
+  font-family:'Barlow',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;
+  transition:all 0.2s;text-transform:uppercase;
+}
+.lang-btn:hover,.lang-btn.active{background:var(--white);border-color:var(--white);color:var(--blue-dark);}
+
+/* ═══ NAVBAR ═══ */
+nav{
+  position:fixed;top:33px;left:0;right:0;z-index:1000;
+  background:var(--blue-nav);
+  border-bottom:3px solid var(--red);
+  padding:0 36px;display:flex;align-items:center;justify-content:space-between;
+  height:66px;transition:all 0.3s;
+  box-shadow:0 2px 20px rgba(26,96,160,0.25);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-img{width:46px;height:46px;border-radius:50%;overflow:hidden;flex-shrink:0;
+  border:2px solid rgba(255,255,255,0.6);background:#e8eef4;
+  display:flex;align-items:center;justify-content:center;}
+.nav-logo-img svg{width:42px;height:42px;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.15;}
+.nav-logo-text span:first-child{font-family:'Bebas Neue',cursive;font-size:19px;letter-spacing:3px;color:var(--white);}
+.nav-logo-text span:last-child{font-size:9px;letter-spacing:2.5px;color:rgba(255,255,255,0.75);text-transform:uppercase;}
+.nav-links{display:flex;gap:0;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.9);text-decoration:none;font-size:11px;letter-spacing:1.5px;font-weight:700;
+  text-transform:uppercase;padding:8px 12px;transition:all 0.2s;white-space:nowrap;border-bottom:2px solid transparent;}
+.nav-links a:hover{color:var(--white);border-bottom-color:rgba(255,255,255,0.6);}
+.nav-social{display:flex;gap:6px;align-items:center;}
+.nav-social a{color:rgba(255,255,255,0.8);font-size:16px;transition:color 0.2s;padding:4px;}
+.nav-social a:hover{color:var(--white);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);transition:all 0.3s;}
+
+/* ═══ MOBILE MENU ═══ */
+#mobile-menu{
+  display:none;position:fixed;top:99px;left:0;right:0;bottom:0;
+  background:var(--blue-dark);z-index:999;
+  flex-direction:column;padding:28px;gap:4px;overflow-y:auto;
+}
+#mobile-menu.open{display:flex;}
+#mobile-menu a{color:var(--white);text-decoration:none;font-family:'Barlow Condensed',sans-serif;
+  font-size:22px;font-weight:700;letter-spacing:2px;padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,0.1);transition:color 0.2s;text-transform:uppercase;}
+#mobile-menu a:hover{color:var(--blue-light);}
+
+/* ═══ HERO ═══ */
+#hero{
+  min-height:100vh;padding-top:99px;
+  background:linear-gradient(160deg,var(--blue-dark) 0%,var(--blue) 40%,#1a90d8 100%);
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-pattern{
+  position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,0.07) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-glow{position:absolute;top:-20%;right:-10%;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(30,140,216,0.3) 0%,transparent 70%);pointer-events:none;}
+.hero-glow2{position:absolute;bottom:-20%;left:-10%;width:500px;height:500px;
+  background:radial-gradient(circle,rgba(192,25,30,0.15) 0%,transparent 70%);pointer-events:none;}
+.hero-content{position:relative;z-index:2;max-width:900px;padding:40px 24px;animation:fadeUp 0.9s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);
+  padding:7px 22px;margin-bottom:26px;border-radius:2px;backdrop-filter:blur(4px);
+}
+.hero-eyebrow span{font-size:11px;letter-spacing:3px;font-weight:700;color:rgba(255,255,255,0.9);text-transform:uppercase;}
+.hero-eyebrow i{font-size:11px;color:var(--blue-light);}
+.hero-title{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(54px,9vw,112px);line-height:0.9;letter-spacing:4px;
+  color:var(--white);margin-bottom:18px;text-shadow:0 4px 30px rgba(0,0,0,0.2);
+}
+.hero-title .accent{color:#7dd4f8;}
+.hero-title .red{color:#ff8888;}
+.hero-sub{font-family:'Barlow Condensed',sans-serif;font-size:clamp(14px,2vw,20px);
+  letter-spacing:3px;color:rgba(255,255,255,0.75);text-transform:uppercase;margin-bottom:38px;}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;margin:32px 0;}
+.h-stat{text-align:center;padding:0 30px;border-right:1px solid rgba(255,255,255,0.2);}
+.h-stat:last-child{border-right:none;}
+.h-num{font-family:'Bebas Neue',cursive;font-size:52px;color:var(--white);line-height:1;}
+.h-lbl{font-size:10px;letter-spacing:2px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-top:2px;}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--red);color:white;padding:14px 36px;
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:2.5px;font-weight:700;
+  text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:all 0.3s;display:inline-block;box-shadow:0 4px 20px rgba(192,25,30,0.5);
+}
+.btn-primary:hover{background:var(--red-bright);transform:translateY(-2px);box-shadow:0 6px 28px rgba(192,25,30,0.6);}
+.btn-white{
+  background:var(--white);color:var(--blue-dark);padding:13px 36px;
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:2.5px;font-weight:700;
+  text-transform:uppercase;border:2px solid var(--white);cursor:pointer;text-decoration:none;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+  transition:all 0.3s;display:inline-block;
+}
+.btn-white:hover{background:transparent;color:var(--white);transform:translateY(-2px);}
+.scroll-ind{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;animation:bounce 2.5s infinite;}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(7px);}}
+.scroll-ind span{font-size:9px;letter-spacing:3px;color:rgba(255,255,255,0.5);text-transform:uppercase;}
+.scroll-ind i{color:rgba(255,255,255,0.6);font-size:16px;}
+
+/* ═══ STRIP ═══ */
+#strip{background:var(--white);padding:48px 40px;border-bottom:1px solid var(--border);box-shadow:var(--shadow);}
+.strip-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;}
+.strip-item{text-align:center;padding:0 20px;position:relative;}
+.strip-item+.strip-item::before{content:'';position:absolute;left:0;top:15%;height:70%;width:1px;background:var(--border);}
+.strip-ico{font-size:24px;color:var(--blue);margin-bottom:8px;}
+.strip-num{font-family:'Bebas Neue',cursive;font-size:44px;color:var(--blue-dark);line-height:1;}
+.strip-txt{font-size:11px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;margin-top:3px;}
+
+/* ═══ SECTION BASE ═══ */
+section{padding:90px 40px;}
+.container{max-width:1200px;margin:0 auto;}
+.sec-label{font-size:10px;letter-spacing:4px;color:var(--blue);text-transform:uppercase;
+  margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.sec-label::before{content:'';display:inline-block;width:28px;height:2px;background:var(--red);}
+.sec-title{font-family:'Bebas Neue',cursive;font-size:clamp(36px,4.5vw,58px);letter-spacing:3px;line-height:1;
+  margin-bottom:14px;color:var(--text);}
+.sec-title .red{color:var(--red);}
+.sec-title .blue{color:var(--blue);}
+.sec-desc{color:var(--text3);font-size:15px;line-height:1.75;max-width:580px;}
+
+/* ═══ PRODUCTS ═══ */
+#products{background:var(--bg);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px;margin-top:52px;}
+.prod-card{background:var(--white);overflow:hidden;border:1px solid var(--border);
+  border-radius:4px;transition:all 0.35s;box-shadow:var(--shadow);}
+.prod-card:hover{border-color:var(--blue-light);transform:translateY(-5px);box-shadow:var(--shadow-lg);}
+.prod-img-wrap{position:relative;height:250px;overflow:hidden;background:var(--bg2);}
+.prod-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;display:block;}
+.prod-card:hover .prod-img-wrap img{transform:scale(1.04);}
+.prod-img-ph{
+  height:250px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;background:var(--bg2);cursor:pointer;position:relative;overflow:hidden;transition:background 0.3s;
+}
+.prod-img-ph:hover{background:var(--blue-pale);}
+.prod-img-ph input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.prod-img-ph i{font-size:34px;color:var(--blue-light);opacity:0.6;}
+.prod-img-ph span{font-size:12px;color:var(--text3);letter-spacing:1px;}
+.prod-badge{position:absolute;top:14px;right:14px;background:var(--blue);color:white;
+  font-size:10px;font-weight:700;letter-spacing:1.5px;padding:4px 12px;text-transform:uppercase;z-index:2;border-radius:2px;}
+.prod-body{padding:26px;}
+.prod-top-bar{height:3px;background:linear-gradient(90deg,var(--blue),var(--blue-light));margin:-26px -26px 20px -26px;}
+.prod-name{font-family:'Bebas Neue',cursive;font-size:30px;letter-spacing:2px;color:var(--text);margin-bottom:3px;}
+.prod-sub{font-size:11px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:13px;}
+.prod-desc{font-size:13px;color:var(--text3);line-height:1.65;margin-bottom:18px;}
+.prod-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;
+  background:var(--bg2);border-radius:3px;padding:16px;}
+.spec-i{display:flex;flex-direction:column;}
+.spec-lbl{font-size:9px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;}
+.spec-v{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--text);}
+.prod-price{border-top:1px solid var(--border);padding-top:18px;
+  display:flex;justify-content:space-between;align-items:flex-end;}
+.p-lbl{font-size:9px;letter-spacing:1.5px;color:var(--text3);text-transform:uppercase;}
+.p-val{font-family:'Bebas Neue',cursive;font-size:28px;color:var(--blue-dark);letter-spacing:1px;}
+.p-note{font-size:10px;color:var(--text3);}
+
+/* ═══ MEDIA ═══ */
+#media{background:var(--bg2);padding:90px 40px;}
+.media-tabs{display:flex;gap:0;margin:32px 0 24px;border-bottom:2px solid var(--border);}
+.m-tab{background:transparent;border:none;color:var(--text3);
+  font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:2px;font-weight:700;
+  text-transform:uppercase;padding:11px 24px;cursor:pointer;border-bottom:3px solid transparent;
+  margin-bottom:-2px;transition:all 0.2s;}
+.m-tab:hover{color:var(--text);}
+.m-tab.active{color:var(--blue);border-bottom-color:var(--blue);}
+.media-panel{display:none;}.media-panel.active{display:block;}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:3px;}
+.photo-item{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--bg2);cursor:pointer;border-radius:2px;}
+.photo-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s;display:block;}
+.photo-item:hover img{transform:scale(1.06);}
+.photo-ov{position:absolute;inset:0;background:rgba(26,96,160,0.55);
+  display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s;}
+.photo-item:hover .photo-ov{opacity:1;}
+.photo-ov i{font-size:30px;color:var(--white);}
+.upload-zone{
+  border:2px dashed var(--border-blue);aspect-ratio:4/3;border-radius:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:10px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;background:var(--white);
+}
+.upload-zone:hover{border-color:var(--blue);background:var(--blue-pale);}
+.upload-zone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.upload-zone i{font-size:34px;color:var(--blue-light);opacity:0.6;}
+.upload-zone p{color:var(--text3);font-size:13px;text-align:center;}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:3px;}
+.video-item{aspect-ratio:16/9;background:var(--bg2);overflow:hidden;border-radius:2px;}
+.video-item video{width:100%;height:100%;object-fit:cover;display:block;}
+.video-uz{
+  aspect-ratio:16/9;border:2px dashed rgba(192,25,30,0.25);border-radius:2px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:12px;cursor:pointer;transition:all 0.3s;position:relative;overflow:hidden;background:var(--white);
+}
+.video-uz:hover{border-color:var(--red);background:rgba(192,25,30,0.04);}
+.video-uz input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.video-uz i{font-size:38px;color:var(--red);opacity:0.5;}
+.video-uz p{color:var(--text3);font-size:13px;}
+
+/* ═══ WHY ═══ */
+#why{background:var(--white);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:52px;}
+.why-item{background:var(--bg);padding:32px 26px;border:1px solid var(--border);border-radius:4px;
+  transition:all 0.3s;position:relative;overflow:hidden;}
+.why-item::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--blue),var(--blue-light));transform:scaleX(0);transition:transform 0.3s;}
+.why-item:hover::before{transform:scaleX(1);}
+.why-item:hover{border-color:var(--blue-light);box-shadow:var(--shadow);background:var(--white);}
+.why-ico{width:50px;height:50px;background:var(--blue-pale);border:1px solid var(--border-blue);
+  border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--blue);margin-bottom:16px;}
+.why-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;color:var(--text);}
+.why-text{font-size:13px;color:var(--text3);line-height:1.65;}
+
+/* ═══ CASES ═══ */
+#cases{background:var(--bg2);}
+.cases-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:52px;}
+.case-card{background:var(--white);padding:32px 22px;border:1px solid var(--border);border-radius:4px;
+  border-top:3px solid var(--blue);transition:all 0.3s;text-align:center;box-shadow:var(--shadow);}
+.case-card:hover{border-top-color:var(--red);transform:translateY(-4px);box-shadow:var(--shadow-lg);}
+.case-flag{font-size:34px;margin-bottom:10px;}
+.case-country{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:2px;color:var(--text);margin-bottom:3px;}
+.case-mach{font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:14px;}
+.case-num{font-family:'Bebas Neue',cursive;font-size:42px;color:var(--red);line-height:1;}
+.case-unit{font-size:11px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;}
+.case-stone{font-size:12px;color:var(--text3);margin-top:7px;}
+
+/* ═══ MARKETS ═══ */
+#markets{background:var(--white);}
+.mkts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:52px;}
+.mkt-card{background:var(--bg);padding:22px 18px;border:1px solid var(--border);border-radius:4px;
+  display:flex;align-items:center;gap:13px;transition:all 0.3s;}
+.mkt-card:hover{border-color:var(--blue-light);background:var(--white);box-shadow:var(--shadow);}
+.mkt-flag{font-size:28px;flex-shrink:0;}
+.mkt-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text);}
+.mkt-stone{font-size:11px;color:var(--text3);}
+.mkt-st{margin-left:auto;font-size:9px;letter-spacing:1px;padding:3px 8px;border-radius:10px;text-transform:uppercase;flex-shrink:0;font-weight:700;}
+.st-a{background:rgba(0,160,70,0.1);color:#008040;border:1px solid rgba(0,160,70,0.25);}
+.st-t{background:rgba(26,124,200,0.1);color:var(--blue);border:1px solid var(--border-blue);}
+
+/* ═══ TEAM ═══ */
+#team{background:var(--bg2);}
+.team-note{background:var(--white);border:1px solid var(--border-blue);border-radius:4px;
+  border-left:4px solid var(--blue);padding:16px 22px;margin-bottom:32px;display:flex;align-items:center;gap:14px;}
+.team-note i{color:var(--blue);font-size:18px;flex-shrink:0;}
+.team-note p{font-size:12px;color:var(--text3);line-height:1.55;}
+.team-note strong{color:var(--blue);}
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin-top:32px;}
+.team-card{background:var(--white);overflow:hidden;border:1px solid var(--border);border-radius:4px;
+  transition:all 0.3s;box-shadow:var(--shadow);}
+.team-card:hover{border-color:var(--blue-light);box-shadow:var(--shadow-lg);}
+.team-card.highlight{border-top:3px solid var(--red);}
+.t-photo-ph{
+  width:100%;aspect-ratio:3/4;background:var(--bg2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  cursor:pointer;position:relative;overflow:hidden;border-bottom:1px solid var(--border);transition:background 0.3s;
+}
+.t-photo-ph:hover{background:var(--blue-pale);}
+.t-photo-ph input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+.t-photo-ph i{font-size:40px;color:var(--blue-light);opacity:0.45;}
+.t-photo-ph span{font-size:11px;color:var(--text3);letter-spacing:1px;}
+.t-photo{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
+.t-body{padding:16px 18px;}
+.t-name{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text);}
+.t-role{font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-top:3px;}
+.t-tag{display:inline-block;font-size:9px;letter-spacing:1px;padding:3px 9px;text-transform:uppercase;margin-top:9px;border-radius:10px;font-weight:700;}
+.t-tag-ru{background:rgba(192,25,30,0.1);color:var(--red);border:1px solid rgba(192,25,30,0.2);}
+.t-tag-pe{background:rgba(26,124,200,0.1);color:var(--blue);border:1px solid var(--border-blue);}
+.t-tag-la{background:rgba(0,160,70,0.1);color:#008040;border:1px solid rgba(0,160,70,0.2);}
+.t-empty{opacity:0.55;}
+
+/* ═══ CONTACT ═══ */
+#contact{background:var(--white);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;margin-top:52px;}
+.c-block{display:flex;align-items:flex-start;gap:14px;margin-bottom:26px;}
+.c-ico{width:42px;height:42px;background:var(--blue-pale);border:1px solid var(--border-blue);
+  border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--blue);flex-shrink:0;}
+.c-lbl{font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;margin-bottom:3px;}
+.c-val{font-size:14px;color:var(--text);font-weight:600;}
+.c-val a{color:var(--blue);text-decoration:none;}
+.c-val a:hover{text-decoration:underline;}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.social-btn{display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:3px;
+  border:1px solid var(--border);color:var(--text2);text-decoration:none;font-size:12px;letter-spacing:1px;
+  transition:all 0.2s;font-weight:600;background:var(--bg);}
+.social-btn:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-pale);}
+.social-btn.yt:hover{border-color:#ff4444;color:#ff4444;background:rgba(255,68,68,0.06);}
+.c-form{display:flex;flex-direction:column;gap:13px;}
+.form-row2{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.fg{display:flex;flex-direction:column;gap:5px;}
+.fg label{font-size:9px;letter-spacing:2px;color:var(--text3);text-transform:uppercase;}
+.fg input,.fg select,.fg textarea{
+  background:var(--bg);border:1px solid var(--border);color:var(--text);
+  padding:11px 14px;font-family:'Barlow',sans-serif;font-size:13px;outline:none;
+  transition:border-color 0.2s;border-radius:3px;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blue);background:var(--white);}
+.fg textarea{resize:vertical;min-height:110px;}
+
+/* ═══ FOOTER ═══ */
+footer{background:var(--blue-dark);color:var(--white);padding:52px 40px 26px;}
+.foot-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr;gap:52px;
+  padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,0.12);}
+.foot-logo-row{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.foot-logo-img{width:44px;height:44px;border-radius:50%;background:#e8eef4;
+  display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,0.4);overflow:hidden;}
+.foot-logo-img svg{width:40px;height:40px;}
+.foot-brand{font-family:'Bebas Neue',cursive;font-size:21px;letter-spacing:3px;color:var(--white);}
+.foot-sub{font-size:9px;letter-spacing:2.5px;color:rgba(255,255,255,0.6);text-transform:uppercase;margin-bottom:12px;}
+.foot-desc{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.75;margin-bottom:16px;}
+.foot-socials{display:flex;gap:8px;flex-wrap:wrap;}
+.foot-social-btn{display:flex;align-items:center;gap:6px;padding:7px 14px;border-radius:2px;
+  border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.7);text-decoration:none;font-size:11px;transition:all 0.2s;}
+.foot-social-btn:hover{background:rgba(255,255,255,0.15);color:var(--white);border-color:rgba(255,255,255,0.4);}
+.foot-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:3px;
+  color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:16px;}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.foot-links a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:12px;transition:color 0.2s;}
+.foot-links a:hover{color:var(--white);}
+.foot-bottom{max-width:1200px;margin:20px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.foot-copy{font-size:11px;color:rgba(255,255,255,0.4);}
+.foot-manu{font-size:11px;color:rgba(255,255,255,0.4);}
+.foot-manu a{color:rgba(255,255,255,0.7);text-decoration:none;}
+
+/* ═══ INFO NOTE ═══ */
+.info-note{background:var(--blue-pale);border:1px solid var(--border-blue);border-left:4px solid var(--blue);
+  padding:16px 22px;margin-top:18px;display:flex;gap:13px;align-items:flex-start;border-radius:3px;}
+.info-note i{color:var(--blue);font-size:17px;flex-shrink:0;margin-top:1px;}
+.info-note p{font-size:12px;color:var(--text2);line-height:1.6;}
+
+/* ═══ RUSSIAN FONT ═══ */
+.lang-ru .sec-title,.lang-ru .prod-name,.lang-ru .case-country,.lang-ru .t-name,
+.lang-ru .why-title,.lang-ru .mkt-name,.lang-ru .strip-num,.lang-ru .foot-brand{
+  font-family:'PT Serif',serif !important;letter-spacing:0.5px;
+}
+.lang-ru .hero-title{font-family:'PT Serif',serif !important;font-size:clamp(38px,6vw,76px) !important;line-height:1.0 !important;}
+.lang-ru .nav-logo-text span:first-child{font-family:'PT Serif',serif !important;font-size:14px !important;}
+
+/* ═══ LIGHTBOX ═══ */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9999;align-items:center;justify-content:center;}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:3px;}
+#lb-close{position:absolute;top:20px;right:28px;font-size:34px;color:white;cursor:pointer;background:none;border:none;}
+
+/* ═══ FADE IN ═══ */
+.fi{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fi.vis{opacity:1;transform:translateY(0);}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:960px){
+  .nav-links,.nav-social{display:none;}
+  .hamburger{display:flex;}
+  nav{padding:0 20px;}
+  section{padding:64px 20px;}
+  #strip{padding:36px 20px;}
+  .strip-grid{grid-template-columns:1fr 1fr;gap:24px;}
+  .strip-item+.strip-item::before{display:none;}
+  .contact-wrap{grid-template-columns:1fr;}
+  .form-row2{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;gap:32px;}
+}
+@media(max-width:600px){
+  .h-stat{padding:0 14px;}
+  .products-grid{grid-template-columns:1fr;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- LANG BAR -->
+<div id="lang-bar">
+  <div class="lang-left">
+    <i class="fas fa-globe" style="color:rgba(255,255,255,0.6);font-size:12px;"></i>
+    <span class="lang-left-txt" data-i18n="lang_select">Idioma</span>
+  </div>
+  <div class="lang-right">
+    <button class="lang-btn active" onclick="setLang('es')">ES</button>
+    <button class="lang-btn" onclick="setLang('pt')">PT</button>
+    <button class="lang-btn" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('ru')">RU</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-img">
+      <svg viewBox="0 0 100 68" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="34" rx="48" ry="32" fill="#b8d4ec" stroke="#4a8abf" stroke-width="2"/>
+        <line x1="2" y1="34" x2="98" y2="34" stroke="#6aaad0" stroke-width="1"/>
+        <line x1="50" y1="2" x2="50" y2="66" stroke="#6aaad0" stroke-width="1"/>
+        <ellipse cx="50" cy="34" rx="24" ry="32" fill="none" stroke="#6aaad0" stroke-width="1"/>
+        <ellipse cx="50" cy="34" rx="48" ry="18" fill="none" stroke="#6aaad0" stroke-width="1"/>
+        <text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="30" fill="#c0191e" letter-spacing="2">ЭЗ</text>
+        <ellipse cx="50" cy="34" rx="48" ry="32" fill="none" stroke="#3a7abf" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="nav-logo-text">
+      <span>Experimental Plant</span>
+      <span data-i18n="nav_sub">Representante LATAM</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products" data-i18n="nav_products">Equipos</a></li>
+    <li><a href="#media" data-i18n="nav_media">Galería</a></li>
+    <li><a href="#why" data-i18n="nav_why">¿Por qué?</a></li>
+    <li><a href="#cases" data-i18n="nav_cases">Casos</a></li>
+    <li><a href="#markets" data-i18n="nav_markets">Mercados</a></li>
+    <li><a href="#team" data-i18n="nav_team">Equipo</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Contacto</a></li>
+  </ul>
+  <div class="nav-social">
+    <a href="https://www.youtube.com/@experimental_plant" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+    <a href="https://vk.com/npo_ez" target="_blank" title="VKontakte"><i class="fab fa-vk"></i></a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <a href="#products" onclick="toggleMenu()" data-i18n="nav_products">Equipos</a>
+  <a href="#media" onclick="toggleMenu()" data-i18n="nav_media">Galería</a>
+  <a href="#why" onclick="toggleMenu()" data-i18n="nav_why">¿Por qué elegirnos?</a>
+  <a href="#cases" onclick="toggleMenu()" data-i18n="nav_cases">Casos de Éxito</a>
+  <a href="#markets" onclick="toggleMenu()" data-i18n="nav_markets">Mercados</a>
+  <a href="#team" onclick="toggleMenu()" data-i18n="nav_team">Equipo</a>
+  <a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">Contacto</a>
+</div>
+
+<!-- HERO (blue gradient, keeps branding) -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><i class="fas fa-certificate"></i><span data-i18n="hero_badge">Representante Oficial para Latinoamérica</span></div>
+    <h1 class="hero-title">
+      <span data-i18n="hero_t1">MAQUINARIA</span><br>
+      <span class="accent" data-i18n="hero_t2">INDUSTRIAL</span><br>
+      <span class="red" data-i18n="hero_t3">RUSA</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero_sub">Extracción de Piedra · Tecnología Probada · Desde 1992</p>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="h-num">30+</div><div class="h-lbl" data-i18n="st_years">Años</div></div>
+      <div class="h-stat"><div class="h-num">3</div><div class="h-lbl" data-i18n="st_equip">Equipos</div></div>
+      <div class="h-stat"><div class="h-num">800</div><div class="h-lbl" data-i18n="st_prod">Bloques/h</div></div>
+      <div class="h-stat"><div class="h-num">8</div><div class="h-lbl" data-i18n="st_ctry">Países LATAM</div></div>
+    </div>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary" data-i18n="h_cta1">Ver Equipos</a>
+      <a href="#contact" class="btn-white" data-i18n="h_cta2">Solicitar Cotización</a>
+    </div>
+  </div>
+  <div class="scroll-ind"><span data-i18n="scroll">Scroll</span><i class="fas fa-chevron-down"></i></div>
+</section>
+
+<!-- STRIP -->
+<div id="strip">
+  <div class="strip-grid">
+    <div class="strip-item fi"><div class="strip-ico"><i class="fas fa-industry"></i></div><div class="strip-num">1992</div><div class="strip-txt" data-i18n="s_founded">Fundada</div></div>
+    <div class="strip-item fi"><div class="strip-ico"><i class="fas fa-globe-americas"></i></div><div class="strip-num">4+</div><div class="strip-txt" data-i18n="s_cont">Continentes</div></div>
+    <div class="strip-item fi"><div class="strip-ico"><i class="fas fa-cogs"></i></div><div class="strip-num">3</div><div class="strip-txt" data-i18n="s_lines">Líneas de producto</div></div>
+    <div class="strip-item fi"><div class="strip-ico"><i class="fas fa-shield-alt"></i></div><div class="strip-num">12M</div><div class="strip-txt" data-i18n="s_warranty">Garantía</div></div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="container">
+    <p class="sec-label" data-i18n="sec_p_lbl">Nuestros Equipos</p>
+    <h2 class="sec-title">CATÁLOGO DE <span class="red" data-i18n="sec_p_title">MÁQUINAS</span></h2>
+    <p class="sec-desc" data-i18n="sec_p_desc">Fabricados en Rusia. Probados en 4 continentes. Entregas FOB con instalación incluida.</p>
+    <div class="products-grid">
+      <!-- MKB-11 -->
+      <div class="prod-card fi">
+        <div class="prod-img-wrap" id="mkb-wrap">
+          <div class="prod-img-ph" onclick="document.getElementById('mkb-up').click()">
+            <input type="file" id="mkb-up" accept="image/*" onchange="loadProdPhoto(this,'mkb-wrap')"/>
+            <i class="fas fa-camera"></i><span data-i18n="up_photo">Subir foto</span>
+          </div>
+        </div>
+        <div class="prod-badge">MKB-11</div>
+        <div class="prod-body">
+          <div class="prod-top-bar"></div>
+          <div class="prod-name">MKB-11 "VICTORIA"</div>
+          <div class="prod-sub" data-i18n="mkb_sub">Máquina de Barra — Extracción de Bloques</div>
+          <p class="prod-desc" data-i18n="mkb_desc">Mármol, granito y travertino duro (hasta 100 MPa). Cortes vertical, transversal y horizontal. Solo 1 operario.</p>
+          <div class="prod-specs">
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_power">Potencia</span><span class="spec-v">30 kW</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_prod">Productividad</span><span class="spec-v">4–6 m²/h</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_res">Resistencia</span><span class="spec-v">100 MPa</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_weight">Peso</span><span class="spec-v">4,150 kg</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_depth">Prof. corte</span><span class="spec-v">2–3 m</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_temp">Temperatura</span><span class="spec-v">-40°/+45°C</span></div>
+          </div>
+          <div class="prod-price">
+            <div><div class="p-lbl" data-i18n="p_price">Precio</div><div class="p-val">USD 115,000</div><div class="p-note">FOB Rusia</div></div>
+            <a href="#contact" class="btn-primary" style="font-size:11px;padding:9px 18px;" data-i18n="btn_q">Cotizar</a>
+          </div>
+        </div>
+      </div>
+      <!-- PRIMA 9 -->
+      <div class="prod-card fi">
+        <div class="prod-img-wrap" id="p9-wrap">
+          <div class="prod-img-ph" onclick="document.getElementById('p9-up').click()">
+            <input type="file" id="p9-up" accept="image/*" onchange="loadProdPhoto(this,'p9-wrap')"/>
+            <i class="fas fa-camera"></i><span data-i18n="up_photo">Subir foto</span>
+          </div>
+        </div>
+        <div class="prod-badge">PRIMA 9</div>
+        <div class="prod-body">
+          <div class="prod-top-bar"></div>
+          <div class="prod-name">PRIMA 9</div>
+          <div class="prod-sub" data-i18n="p9_sub">Máquina de Bajo Escalón</div>
+          <p class="prod-desc" data-i18n="p9_desc">Travertino blando, caliza, tuff (hasta 25–40 MPa). Sistema de sierra PCD diamante policristalino.</p>
+          <div class="prod-specs">
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_power">Potencia</span><span class="spec-v">59 kW</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_speed">Vel. avance</span><span class="spec-v">0–30 m/min</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_res">Resistencia</span><span class="spec-v">25–40 MPa</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_weight">Peso</span><span class="spec-v">3,100 kg</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_bv">Sierra vert.</span><span class="spec-v">⌀1200 mm</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_bh">Sierra horiz.</span><span class="spec-v">⌀690 mm</span></div>
+          </div>
+          <div class="prod-price">
+            <div><div class="p-lbl" data-i18n="p_price">Precio</div><div class="p-val">USD 48,000</div><div class="p-note">FOB Rusia</div></div>
+            <a href="#contact" class="btn-primary" style="font-size:11px;padding:9px 18px;" data-i18n="btn_q">Cotizar</a>
+          </div>
+        </div>
+      </div>
+      <!-- PRIMA 7 -->
+      <div class="prod-card fi">
+        <div class="prod-img-wrap" id="p7-wrap">
+          <div class="prod-img-ph" onclick="document.getElementById('p7-up').click()">
+            <input type="file" id="p7-up" accept="image/*" onchange="loadProdPhoto(this,'p7-wrap')"/>
+            <i class="fas fa-camera"></i><span data-i18n="up_photo">Subir foto</span>
+          </div>
+        </div>
+        <div class="prod-badge">PRIMA 7</div>
+        <div class="prod-body">
+          <div class="prod-top-bar"></div>
+          <div class="prod-name">PRIMA 7</div>
+          <div class="prod-sub" data-i18n="p7_sub">Máquina de Bajo Escalón — Mayor Capacidad</div>
+          <p class="prod-desc" data-i18n="p7_desc">4 sierras verticales para alto volumen de extracción. Ideal para canteras de producción masiva de bloques.</p>
+          <div class="prod-specs">
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_power">Potencia</span><span class="spec-v">82 kW</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_speed">Vel. avance</span><span class="spec-v">0–30 m/min</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_res">Resistencia</span><span class="spec-v">25–40 MPa</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_weight">Peso</span><span class="spec-v">3,200 kg</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_sv">Sierras vert.</span><span class="spec-v">4 × ⌀1200</span></div>
+            <div class="spec-i"><span class="spec-lbl" data-i18n="sp_sh">Sierras horiz.</span><span class="spec-v">1 × ⌀690</span></div>
+          </div>
+          <div class="prod-price">
+            <div><div class="p-lbl" data-i18n="p_price">Precio</div><div class="p-val">USD 54,000</div><div class="p-note">FOB Rusia</div></div>
+            <a href="#contact" class="btn-primary" style="font-size:11px;padding:9px 18px;" data-i18n="btn_q">Cotizar</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="info-note fi">
+      <i class="fas fa-info-circle"></i>
+      <p data-i18n="install_note"><strong>Instalación y puesta en marcha:</strong> 10% del precio del equipo. Supervisión técnica, arranque, calibración y capacitación del personal. Garantía 12 meses desde la puesta en marcha. Vida útil mínima 6 años.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MEDIA -->
+<section id="media">
+  <div class="container">
+    <p class="sec-label" data-i18n="sec_m_lbl">Galería Multimedia</p>
+    <h2 class="sec-title">FOTOS Y <span class="red" data-i18n="sec_m_title">VIDEOS</span></h2>
+    <p class="sec-desc" data-i18n="sec_m_desc">Sube las fotos y videos reales de los equipos que te proporcionó la empresa.</p>
+    <div class="media-tabs">
+      <button class="m-tab active" onclick="switchTab(event,'photos')" data-i18n="tab_p">Fotografías</button>
+      <button class="m-tab" onclick="switchTab(event,'videos')" data-i18n="tab_v">Videos</button>
+    </div>
+    <div class="media-panel active" id="panel-photos">
+      <div class="photo-grid" id="photo-grid">
+        <div class="upload-zone">
+          <input type="file" accept="image/*" multiple onchange="addPhotos(this)"/>
+          <i class="fas fa-plus-circle"></i>
+          <p><strong data-i18n="up_add">Agregar fotos</strong><br><small data-i18n="up_hint">Selecciona una o varias imágenes</small></p>
+        </div>
+      </div>
+    </div>
+    <div class="media-panel" id="panel-videos">
+      <div class="video-grid" id="video-grid">
+        <div class="video-uz">
+          <input type="file" accept="video/*" multiple onchange="addVideos(this)"/>
+          <i class="fas fa-film"></i>
+          <p data-i18n="up_video">Subir videos de los equipos</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section id="why">
+  <div class="container">
+    <p class="sec-label" data-i18n="sec_w_lbl">Ventajas Competitivas</p>
+    <h2 class="sec-title">¿POR QUÉ <span class="red" data-i18n="sec_w_title">ELEGIRNOS?</span></h2>
+    <div class="why-grid">
+      <div class="why-item fi"><div class="why-ico"><i class="fas fa-calendar-check"></i></div><div class="why-title" data-i18n="w1t">30+ años de experiencia</div><div class="why-text" data-i18n="w1d">Fabricando maquinaria desde 1992. Tecnología rusa con presencia en 4 continentes.</div></div>
+      <div class="why-item fi"><div class="why-ico"><i class="fas fa-hard-hat"></i></div><div class="why-title" data-i18n="w2t">Solo 1 operario</div><div class="why-text" data-i18n="w2d">El MKB-11 "Victoria" opera con un solo trabajador, reduciendo costos laborales significativamente.</div></div>
+      <div class="why-item fi"><div class="why-ico"><i class="fas fa-tachometer-alt"></i></div><div class="why-title" data-i18n="w3t">Alta productividad</div><div class="why-text" data-i18n="w3d">Hasta 800 bloques/hora con Prima en condiciones óptimas. 4–6 m²/hora con MKB-11 en mármol.</div></div>
+      <div class="why-item fi"><div class="why-ico"><i class="fas fa-globe"></i></div><div class="why-title" data-i18n="w4t">Entrega mundial</div><div class="why-text" data-i18n="w4d">Exportación a todos los continentes. Trámites aduaneros desde USD 650. Contenedor 20 pies.</div></div>
+      <div class="why-item fi"><div class="why-ico"><i class="fas fa-tools"></i></div><div class="why-title" data-i18n="w5t">Instalación incluida</div><div class="why-text" data-i18n="w5d">El 10% del precio cubre supervisión técnica, puesta en marcha y capacitación completa del personal.</div></div>
+      <div class="why-item fi"><div class="why-ico"><i class="fas fa-shield-alt"></i></div><div class="why-title" data-i18n="w6t">Garantía y soporte</div><div class="why-text" data-i18n="w6d">12 meses de garantía desde la puesta en marcha. Soporte técnico durante toda la vida útil del equipo.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="container">
+    <p class="sec-label" data-i18n="sec_c_lbl">Presencia Internacional</p>
+    <h2 class="sec-title">CASOS DE <span class="red" data-i18n="sec_c_title">ÉXITO</span></h2>
+    <p class="sec-desc" data-i18n="sec_c_desc">Resultados verificados por el fabricante en operaciones reales de campo.</p>
+    <div class="cases-grid">
+      <div class="case-card fi"><div class="case-flag">🇰🇪</div><div class="case-country">Kenya</div><div class="case-mach">Prima</div><div class="case-num">200</div><div class="case-unit" data-i18n="u_bl">Bloques / hora</div><div class="case-stone" data-i18n="cs_ke">Caliza 3–7 MPa</div></div>
+      <div class="case-card fi"><div class="case-flag">🇸🇩</div><div class="case-country" data-i18n="cc_su">Sudán</div><div class="case-mach">Prima</div><div class="case-num">300</div><div class="case-unit" data-i18n="u_bl">Bloques / hora</div><div class="case-stone" data-i18n="cs_su">Arenisca 20–25 MPa</div></div>
+      <div class="case-card fi"><div class="case-flag">🇰🇿</div><div class="case-country" data-i18n="cc_kz">Kazajistán</div><div class="case-mach">Prima</div><div class="case-num">500</div><div class="case-unit" data-i18n="u_bl">Bloques / hora</div><div class="case-stone" data-i18n="cs_kz">Caliza 20–25 MPa</div></div>
+      <div class="case-card fi"><div class="case-flag">🇹🇲</div><div class="case-country" data-i18n="cc_tk">Turkmenistán</div><div class="case-mach">Prima</div><div class="case-num">800</div><div class="case-unit" data-i18n="u_bl">Bloques / hora</div><div class="case-stone" data-i18n="cs_tk">Caliza ~10 MPa</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets">
+  <div class="container">
+    <p class="sec-label" data-i18n="sec_mk_lbl">Cobertura Regional</p>
+    <h2 class="sec-title">MERCADOS <span class="blue" data-i18n="sec_mk_title">LATAM</span></h2>
+    <p class="sec-desc" data-i18n="sec_mk_desc">Cobertura en toda Latinoamérica con foco en países extractores de piedra natural.</p>
+    <div class="mkts-grid">
+      <div class="mkt-card fi"><div class="mkt-flag">🇵🇪</div><div><div class="mkt-name" data-i18n="m_pe">Perú</div><div class="mkt-stone" data-i18n="ms_pe">Travertino, mármol, caliza</div></div><div class="mkt-st st-a" data-i18n="sta">Activo</div></div>
+      <div class="mkt-card fi"><div class="mkt-flag">🇨🇴</div><div><div class="mkt-name" data-i18n="m_co">Colombia</div><div class="mkt-stone" data-i18n="ms_co">Mármol, granito, caliza</div></div><div class="mkt-st st-t" data-i18n="stt">Objetivo</div></div>
+      <div class="mkt-card fi"><div class="mkt-flag">🇨🇱</div><div><div class="mkt-name" data-i18n="m_cl">Chile</div><div class="mkt-stone" data-i18n="ms_cl">Granito, piedra volcánica</div></div><div class="mkt-st st-t" data-i18n="stt">Objetivo</div></div>
+      <div class="mkt-card fi"><div class="mkt-flag">🇲🇽</div><div><div class="mkt-name" data-i18n="m_mx">México</div><div class="mkt-stone" data-i18n="ms_mx">Mármol, onyx, cantera</div></div><div class="mkt-st st-t" data-i18n="stt">Objetivo</div></div>
+      <div class="mkt-card fi"><div class="mkt-flag">🇪🇨</div><div><div class="mkt-name" data-i18n="m_ec">Ecuador</div><div class="mkt-stone" data-i18n="ms_ec">Mármol, granito</div></div><div class="mkt-st st-t" data-i18n="stt">Objetivo</div></div>
+      <div class="mkt-card fi"><div class="mkt-flag">🇧🇴</div><div><div class="mkt-name" data-i18n="m_bo">Bolivia</div><div class="mkt-stone" data-i18n="ms_bo">Mármol, caliza</div></div><div class="mkt-st st-t" data-i18n="stt">Objetivo</div></div>
+      <div class="mkt-card fi"><div class="mkt-flag">🇦🇷</div><div><div class="mkt-name" data-i18n="m_ar">Argentina</div><div class="mkt-stone" data-i18n="ms_ar">Granito, travertino</div></div><div class="mkt-st st-t" data-i18n="stt">Objetivo</div></div>
+      <div class="mkt-card fi"><div class="mkt-flag">🇧🇷</div><div><div class="mkt-name" data-i18n="m_br">Brasil</div><div class="mkt-stone" data-i18n="ms_br">Granito, mármol, cuarzo</div></div><div class="mkt-st st-t" data-i18n="stt">Objetivo</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="container">
+    <p class="sec-label" data-i18n="sec_t_lbl">Nuestro Equipo</p>
+    <h2 class="sec-title">EQUIPO DE <span class="red" data-i18n="sec_t_title">TRABAJO</span></h2>
+    <p class="sec-desc" data-i18n="sec_t_desc">Dirección de la empresa en Rusia y representación comercial para Latinoamérica.</p>
+    <div class="team-note fi"><i class="fas fa-info-circle"></i><p data-i18n="t_note"><strong>Espacio para fotos del equipo.</strong> Haz clic en cada tarjeta para subir la fotografía correspondiente.</p></div>
+    <div class="team-grid">
+      <div class="team-card fi" id="tc-1"><div class="t-photo-ph" onclick="document.getElementById('tu-1').click()"><input type="file" id="tu-1" accept="image/*" onchange="loadTeamPhoto(this,1)"/><i class="fas fa-user-tie"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name">Garms A.Y.</div><div class="t-role" data-i18n="tr_dir">Director General</div><span class="t-tag t-tag-ru">🇷🇺 Rusia</span></div></div>
+      <div class="team-card fi" id="tc-2"><div class="t-photo-ph" onclick="document.getElementById('tu-2').click()"><input type="file" id="tu-2" accept="image/*" onchange="loadTeamPhoto(this,2)"/><i class="fas fa-user-tie"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name" data-i18n="tn_2">Dirección</div><div class="t-role" data-i18n="tr_own">Propietario / Co-fundador</div><span class="t-tag t-tag-ru">🇷🇺 Rusia</span></div></div>
+      <div class="team-card fi highlight" id="tc-3"><div class="t-photo-ph" onclick="document.getElementById('tu-3').click()"><input type="file" id="tu-3" accept="image/*" onchange="loadTeamPhoto(this,3)"/><i class="fas fa-user" style="color:rgba(192,25,30,0.5);"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name">Roberto C. Solís</div><div class="t-role" data-i18n="tr_lat">Representante Oficial LATAM</div><span class="t-tag t-tag-pe">🇵🇪 Perú — LATAM</span></div></div>
+      <div class="team-card fi" id="tc-4"><div class="t-photo-ph" onclick="document.getElementById('tu-4').click()"><input type="file" id="tu-4" accept="image/*" onchange="loadTeamPhoto(this,4)"/><i class="fas fa-user"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name">Esteban Arias</div><div class="t-role" data-i18n="tr_ag">Agente Comercial</div><span class="t-tag t-tag-la">🌎 LATAM</span></div></div>
+      <div class="team-card fi t-empty" id="tc-5"><div class="t-photo-ph" onclick="document.getElementById('tu-5').click()"><input type="file" id="tu-5" accept="image/*" onchange="loadTeamPhoto(this,5)"/><i class="fas fa-user-plus"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name" data-i18n="tn_future">Próximamente</div><div class="t-role" data-i18n="tr_future">Integrante del equipo</div><span class="t-tag t-tag-la">🌎 LATAM</span></div></div>
+      <div class="team-card fi t-empty" id="tc-6"><div class="t-photo-ph" onclick="document.getElementById('tu-6').click()"><input type="file" id="tu-6" accept="image/*" onchange="loadTeamPhoto(this,6)"/><i class="fas fa-user-plus"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name" data-i18n="tn_future">Próximamente</div><div class="t-role" data-i18n="tr_future">Integrante del equipo</div><span class="t-tag t-tag-la">🌎 LATAM</span></div></div>
+      <div class="team-card fi t-empty" id="tc-7"><div class="t-photo-ph" onclick="document.getElementById('tu-7').click()"><input type="file" id="tu-7" accept="image/*" onchange="loadTeamPhoto(this,7)"/><i class="fas fa-user-plus"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name" data-i18n="tn_future">Próximamente</div><div class="t-role" data-i18n="tr_future">Integrante del equipo</div><span class="t-tag t-tag-la">🌎 LATAM</span></div></div>
+      <div class="team-card fi t-empty" id="tc-8"><div class="t-photo-ph" onclick="document.getElementById('tu-8').click()"><input type="file" id="tu-8" accept="image/*" onchange="loadTeamPhoto(this,8)"/><i class="fas fa-user-plus"></i><span data-i18n="up_photo">Subir foto</span></div><div class="t-body"><div class="t-name" data-i18n="tn_future">Próximamente</div><div class="t-role" data-i18n="tr_future">Integrante del equipo</div><span class="t-tag t-tag-la">🌎 LATAM</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="sec-label" data-i18n="sec_ct_lbl">Representante Oficial LATAM</p>
+    <h2 class="sec-title">SOLICITA TU <span class="red" data-i18n="sec_ct_title">COTIZACIÓN</span></h2>
+    <div class="contact-wrap">
+      <div>
+        <div class="c-block fi"><div class="c-ico"><i class="fas fa-envelope"></i></div><div><div class="c-lbl" data-i18n="c_email">Correo</div><div class="c-val"><a href="mailto:info@e-z.ru">info@e-z.ru</a></div></div></div>
+        <div class="c-block fi"><div class="c-ico"><i class="fas fa-phone"></i></div><div><div class="c-lbl" data-i18n="c_phone">Teléfono fábrica</div><div class="c-val">+7 (34364) 3-14-38 / 3-23-50</div></div></div>
+        <div class="c-block fi"><div class="c-ico"><i class="fas fa-globe"></i></div><div><div class="c-lbl" data-i18n="c_web">Sitio web</div><div class="c-val"><a href="https://e-z.ru" target="_blank">www.e-z.ru</a> · <a href="https://e-z3.com" target="_blank">www.e-z3.com</a></div></div></div>
+        <div class="c-block fi"><div class="c-ico"><i class="fas fa-map-marker-alt"></i></div><div><div class="c-lbl" data-i18n="c_addr">Ubicación</div><div class="c-val" data-i18n="c_addr_v">Rezh, Región de Sverdlovsk, Rusia</div></div></div>
+        <div class="c-block fi"><div class="c-ico"><i class="fas fa-certificate"></i></div><div><div class="c-lbl" data-i18n="c_cert">Agente certificado</div><div class="c-val" data-i18n="c_cert_v">N°0021 — Contrato N°49</div></div></div>
+        <div class="fi"><div class="c-lbl" style="margin-bottom:10px;" data-i18n="c_social">Redes sociales</div>
+          <div class="social-row">
+            <a href="https://www.youtube.com/@experimental_plant" target="_blank" class="social-btn yt"><i class="fab fa-youtube" style="color:#ff4444;font-size:16px;"></i> YouTube</a>
+            <a href="https://vk.com/npo_ez" target="_blank" class="social-btn"><i class="fab fa-vk" style="color:#4d76a1;font-size:16px;"></i> VKontakte</a>
+          </div>
+        </div>
+      </div>
+      <form class="c-form fi" onsubmit="sendForm(event)">
+        <div class="form-row2">
+          <div class="fg"><label data-i18n="f_name">Nombre completo</label><input type="text" required placeholder="Juan García"/></div>
+          <div class="fg"><label data-i18n="f_co">Empresa</label><input type="text" placeholder="Cantera del Norte S.A."/></div>
+        </div>
+        <div class="form-row2">
+          <div class="fg"><label data-i18n="f_email">Correo electrónico</label><input type="email" required placeholder="juan@empresa.com"/></div>
+          <div class="fg"><label data-i18n="f_ctry">País</label><select><option data-i18n="f_sel">-- Seleccionar --</option><option>Perú</option><option>Colombia</option><option>Chile</option><option>México</option><option>Ecuador</option><option>Bolivia</option><option>Argentina</option><option>Brasil</option><option>Otro</option></select></div>
+        </div>
+        <div class="fg"><label data-i18n="f_eq">Equipo de interés</label><select><option data-i18n="f_sel">-- Seleccionar --</option><option>MKB-11 "Victoria" — USD 115,000</option><option>Prima 9 — USD 48,000</option><option>Prima 7 — USD 54,000</option><option data-i18n="f_all">Todos los equipos</option></select></div>
+        <div class="fg"><label data-i18n="f_stone">Tipo de piedra en su cantera</label><input type="text" placeholder="Travertino, caliza, mármol..."/></div>
+        <div class="fg"><label data-i18n="f_msg">Mensaje</label><textarea placeholder="Describa su proyecto o consulta..."></textarea></div>
+        <button type="submit" class="btn-primary" style="width:100%;padding:15px;font-size:13px;" data-i18n="f_sub">Enviar Solicitud</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-logo-row">
+        <div class="foot-logo-img"><svg viewBox="0 0 100 68" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="34" rx="48" ry="32" fill="#b8d4ec" stroke="#4a8abf" stroke-width="2"/><line x1="2" y1="34" x2="98" y2="34" stroke="#6aaad0" stroke-width="1"/><line x1="50" y1="2" x2="50" y2="66" stroke="#6aaad0" stroke-width="1"/><ellipse cx="50" cy="34" rx="24" ry="32" fill="none" stroke="#6aaad0" stroke-width="1"/><ellipse cx="50" cy="34" rx="48" ry="18" fill="none" stroke="#6aaad0" stroke-width="1"/><text x="50" y="46" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="30" fill="#c0191e" letter-spacing="2">ЭЗ</text><ellipse cx="50" cy="34" rx="48" ry="32" fill="none" stroke="#3a7abf" stroke-width="2.5"/></svg></div>
+        <div class="foot-brand">EXPERIMENTAL PLANT LATAM</div>
+      </div>
+      <div class="foot-sub" data-i18n="ft_sub">Representante Oficial para Latinoamérica</div>
+      <p class="foot-desc" data-i18n="ft_desc">Distribuidor autorizado de НПО «Экспериментальный завод» — fabricante ruso de maquinaria para extracción de piedra natural desde 1992. Certificado Agente N°0021, Contrato N°49.</p>
+      <div class="foot-socials">
+        <a href="https://www.youtube.com/@experimental_plant" target="_blank" class="foot-social-btn"><i class="fab fa-youtube" style="color:#ff6666;"></i> YouTube</a>
+        <a href="https://vk.com/npo_ez" target="_blank" class="foot-social-btn"><i class="fab fa-vk" style="color:#7aabdd;"></i> VKontakte</a>
+        <a href="https://e-z.ru" target="_blank" class="foot-social-btn"><i class="fas fa-globe"></i> e-z.ru</a>
+      </div>
+    </div>
+    <div>
+      <div class="foot-col-title" data-i18n="ft_nav">Navegación</div>
+      <ul class="foot-links">
+        <li><a href="#products" data-i18n="nav_products">Equipos</a></li>
+        <li><a href="#media" data-i18n="nav_media">Galería</a></li>
+        <li><a href="#cases" data-i18n="nav_cases">Casos de Éxito</a></li>
+        <li><a href="#markets" data-i18n="nav_markets">Mercados</a></li>
+        <li><a href="#team" data-i18n="nav_team">Equipo</a></li>
+        <li><a href="#contact" data-i18n="nav_contact">Contacto</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title" data-i18n="ft_ct">Contacto</div>
+      <ul class="foot-links">
+        <li><a href="mailto:info@e-z.ru">info@e-z.ru</a></li>
+        <li><a href="https://e-z.ru" target="_blank">www.e-z.ru</a></li>
+        <li><a href="https://e-z3.com" target="_blank">www.e-z3.com</a></li>
+        <li><span style="color:rgba(255,255,255,0.45);">+7 (34364) 3-14-38</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy" data-i18n="ft_copy">© 2025 Experimental Plant LATAM. Todos los derechos reservados.</div>
+    <div class="foot-manu"><span data-i18n="ft_manu">Fabricante: </span><a href="https://e-z.ru" target="_blank">НПО «Экспериментальный завод»</a> · Rezh, Rusia</div>
+  </div>
+</footer>
+
+<div id="lightbox" onclick="closeLb()"><button id="lb-close" onclick="closeLb()">×</button><img id="lb-img" src="" alt=""/></div>
+
+<script>
+const T={es:{lang_select:"Idioma",nav_sub:"Representante LATAM",nav_products:"Equipos",nav_media:"Galería",nav_why:"¿Por qué?",nav_cases:"Casos",nav_markets:"Mercados",nav_team:"Equipo",nav_contact:"Contacto",hero_badge:"Representante Oficial para Latinoamérica",hero_t1:"MAQUINARIA",hero_t2:"INDUSTRIAL",hero_t3:"RUSA",hero_sub:"Extracción de Piedra · Tecnología Probada · Desde 1992",st_years:"Años",st_equip:"Equipos",st_prod:"Bloques/h",st_ctry:"Países LATAM",h_cta1:"Ver Equipos",h_cta2:"Solicitar Cotización",scroll:"Scroll",s_founded:"Fundada",s_cont:"Continentes",s_lines:"Líneas de producto",s_warranty:"Garantía",sec_p_lbl:"Nuestros Equipos",sec_p_title:"MÁQUINAS",sec_p_desc:"Fabricados en Rusia. Probados en 4 continentes. Entregas FOB con instalación incluida.",up_photo:"Subir foto",mkb_sub:"Máquina de Barra — Extracción de Bloques",mkb_desc:"Mármol, granito y travertino duro (hasta 100 MPa). Solo 1 operario.",p9_sub:"Máquina de Bajo Escalón",p9_desc:"Travertino blando, caliza, tuff (hasta 25–40 MPa). Sierra PCD diamante.",p7_sub:"Máquina de Bajo Escalón — Mayor Capacidad",p7_desc:"4 sierras verticales para alto volumen. Canteras de producción masiva.",sp_power:"Potencia",sp_prod:"Productividad",sp_res:"Resistencia",sp_weight:"Peso",sp_depth:"Prof. corte",sp_temp:"Temperatura",sp_speed:"Vel. avance",sp_bv:"Sierra vert.",sp_bh:"Sierra horiz.",sp_sv:"Sierras vert.",sp_sh:"Sierras horiz.",p_price:"Precio",btn_q:"Cotizar",install_note:"<strong>Instalación y puesta en marcha:</strong> 10% del precio. Supervisión técnica, arranque, calibración y capacitación. Garantía 12 meses.",sec_m_lbl:"Galería Multimedia",sec_m_title:"VIDEOS",sec_m_desc:"Sube las fotos y videos de los equipos que te proporcionó la empresa.",tab_p:"Fotografías",tab_v:"Videos",up_add:"Agregar fotos",up_hint:"Selecciona una o varias imágenes",up_video:"Subir videos de los equipos",sec_w_lbl:"Ventajas Competitivas",sec_w_title:"ELEGIRNOS?",w1t:"30+ años de experiencia",w1d:"Fabricando maquinaria desde 1992 en 4 continentes.",w2t:"Solo 1 operario",w2d:"El MKB-11 opera con un solo trabajador.",w3t:"Alta productividad",w3d:"Hasta 800 bloques/hora con Prima.",w4t:"Entrega mundial",w4d:"Exportación a todos los continentes.",w5t:"Instalación incluida",w5d:"10% cubre supervisión técnica, puesta en marcha y capacitación.",w6t:"Garantía y soporte",w6d:"12 meses de garantía. Soporte técnico en toda la vida útil.",sec_c_lbl:"Presencia Internacional",sec_c_title:"ÉXITO",sec_c_desc:"Resultados verificados por el fabricante.",u_bl:"Bloques / hora",cs_ke:"Caliza 3–7 MPa",cc_su:"Sudán",cs_su:"Arenisca 20–25 MPa",cc_kz:"Kazajistán",cs_kz:"Caliza 20–25 MPa",cc_tk:"Turkmenistán",cs_tk:"Caliza ~10 MPa",sec_mk_lbl:"Cobertura Regional",sec_mk_title:"LATAM",sec_mk_desc:"Cobertura en toda Latinoamérica.",m_pe:"Perú",ms_pe:"Travertino, mármol, caliza",m_co:"Colombia",ms_co:"Mármol, granito, caliza",m_cl:"Chile",ms_cl:"Granito, piedra volcánica",m_mx:"México",ms_mx:"Mármol, onyx, cantera",m_ec:"Ecuador",ms_ec:"Mármol, granito",m_bo:"Bolivia",ms_bo:"Mármol, caliza",m_ar:"Argentina",ms_ar:"Granito, travertino",m_br:"Brasil",ms_br:"Granito, mármol, cuarzo",sta:"Activo",stt:"Objetivo",sec_t_lbl:"Nuestro Equipo",sec_t_title:"TRABAJO",sec_t_desc:"Dirección en Rusia y representación para Latinoamérica.",t_note:"<strong>Espacio para fotos del equipo.</strong> Haz clic en cada tarjeta para subir la fotografía.",tr_dir:"Director General",tn_2:"Dirección",tr_own:"Propietario / Co-fundador",tr_lat:"Representante Oficial LATAM",tr_ag:"Agente Comercial",tn_future:"Próximamente",tr_future:"Integrante del equipo",sec_ct_lbl:"Representante Oficial LATAM",sec_ct_title:"COTIZACIÓN",c_email:"Correo",c_phone:"Teléfono fábrica",c_web:"Sitio web",c_addr:"Ubicación",c_addr_v:"Rezh, Región de Sverdlovsk, Rusia",c_cert:"Agente certificado",c_cert_v:"N°0021 — Contrato N°49",c_social:"Redes sociales",f_name:"Nombre completo",f_co:"Empresa",f_email:"Correo electrónico",f_ctry:"País",f_eq:"Equipo de interés",f_stone:"Tipo de piedra",f_msg:"Mensaje",f_sub:"Enviar Solicitud",f_sel:"-- Seleccionar --",f_all:"Todos los equipos",ft_sub:"Representante Oficial para Latinoamérica",ft_desc:"Distribuidor autorizado de НПО «Экспериментальный завод» desde 1992. Certificado N°0021.",ft_nav:"Navegación",ft_ct:"Contacto",ft_copy:"© 2025 Experimental Plant LATAM. Todos los derechos reservados.",ft_manu:"Fabricante: "},
+pt:{lang_select:"Idioma",nav_sub:"Representante LATAM",nav_products:"Equipamentos",nav_media:"Galeria",nav_why:"Por quê?",nav_cases:"Casos",nav_markets:"Mercados",nav_team:"Equipe",nav_contact:"Contato",hero_badge:"Representante Oficial para a América Latina",hero_t1:"MAQUINÁRIO",hero_t2:"INDUSTRIAL",hero_t3:"RUSSO",hero_sub:"Extração de Pedra · Tecnologia Comprovada · Desde 1992",st_years:"Anos",st_equip:"Equipamentos",st_prod:"Blocos/h",st_ctry:"Países LATAM",h_cta1:"Ver Equipamentos",h_cta2:"Solicitar Cotação",scroll:"Role",s_founded:"Fundação",s_cont:"Continentes",s_lines:"Linhas",s_warranty:"Garantia",sec_p_lbl:"Nossos Equipamentos",sec_p_title:"MÁQUINAS",sec_p_desc:"Fabricados na Rússia. Testados em 4 continentes.",up_photo:"Enviar foto",mkb_sub:"Máquina de Barra",mkb_desc:"Mármore, granito e travertino duro (até 100 MPa). Apenas 1 operador.",p9_sub:"Máquina de Baixo Degrau",p9_desc:"Travertino macio, calcário, tufo (até 25–40 MPa).",p7_sub:"Máquina de Baixo Degrau — Maior Capacidade",p7_desc:"4 serras verticais para alto volume de extração.",sp_power:"Potência",sp_prod:"Produtividade",sp_res:"Resistência",sp_weight:"Peso",sp_depth:"Prof. corte",sp_temp:"Temperatura",sp_speed:"Vel. avanço",sp_bv:"Serra vert.",sp_bh:"Serra horiz.",sp_sv:"Serras vert.",sp_sh:"Serras horiz.",p_price:"Preço",btn_q:"Cotar",install_note:"<strong>Instalação e comissionamento:</strong> 10% do preço. Supervisão técnica e treinamento. Garantia 12 meses.",sec_m_lbl:"Galeria Multimídia",sec_m_title:"VÍDEOS",sec_m_desc:"Envie as fotos e vídeos dos equipamentos.",tab_p:"Fotografias",tab_v:"Vídeos",up_add:"Adicionar fotos",up_hint:"Selecione uma ou mais imagens",up_video:"Enviar vídeos",sec_w_lbl:"Vantagens",sec_w_title:"ESCOLHER?",w1t:"Mais de 30 anos",w1d:"Fabricando desde 1992.",w2t:"Apenas 1 operador",w2d:"O MKB-11 opera com um único trabalhador.",w3t:"Alta produtividade",w3d:"Até 800 blocos/hora.",w4t:"Entrega mundial",w4d:"Exportação para todos os continentes.",w5t:"Instalação inclusa",w5d:"10% cobre instalação e treinamento.",w6t:"Garantia",w6d:"12 meses de garantia.",sec_c_lbl:"Presença Internacional",sec_c_title:"SUCESSO",sec_c_desc:"Resultados verificados em campo.",u_bl:"Blocos / hora",cs_ke:"Calcário 3–7 MPa",cc_su:"Sudão",cs_su:"Arenito 20–25 MPa",cc_kz:"Cazaquistão",cs_kz:"Calcário 20–25 MPa",cc_tk:"Turcomenistão",cs_tk:"Calcário ~10 MPa",sec_mk_lbl:"Cobertura Regional",sec_mk_title:"LATAM",sec_mk_desc:"Cobertura em toda a América Latina.",m_pe:"Peru",ms_pe:"Travertino, mármore, calcário",m_co:"Colômbia",ms_co:"Mármore, granito",m_cl:"Chile",ms_cl:"Granito",m_mx:"México",ms_mx:"Mármore, ônix",m_ec:"Equador",ms_ec:"Mármore",m_bo:"Bolívia",ms_bo:"Mármore",m_ar:"Argentina",ms_ar:"Granito",m_br:"Brasil",ms_br:"Granito, mármore",sta:"Ativo",stt:"Objetivo",sec_t_lbl:"Nossa Equipe",sec_t_title:"TRABALHO",sec_t_desc:"Direção na Rússia e representação na América Latina.",t_note:"<strong>Espaço para fotos.</strong> Clique para enviar.",tr_dir:"Diretor Geral",tn_2:"Diretoria",tr_own:"Proprietário",tr_lat:"Representante Oficial LATAM",tr_ag:"Agente Comercial",tn_future:"Em breve",tr_future:"Integrante",sec_ct_lbl:"Representante LATAM",sec_ct_title:"COTAÇÃO",c_email:"E-mail",c_phone:"Telefone",c_web:"Site",c_addr:"Localização",c_addr_v:"Rezh, Sverdlovsk, Rússia",c_cert:"Certificado",c_cert_v:"N°0021 — Contrato N°49",c_social:"Redes sociais",f_name:"Nome completo",f_co:"Empresa",f_email:"E-mail",f_ctry:"País",f_eq:"Equipamento",f_stone:"Tipo de pedra",f_msg:"Mensagem",f_sub:"Enviar",f_sel:"-- Selecionar --",f_all:"Todos",ft_sub:"Representante Oficial — América Latina",ft_desc:"Distribuidor autorizado desde 1992.",ft_nav:"Navegação",ft_ct:"Contato",ft_copy:"© 2025 Experimental Plant LATAM.",ft_manu:"Fabricante: "},
+en:{lang_select:"Language",nav_sub:"LATAM Representative",nav_products:"Equipment",nav_media:"Gallery",nav_why:"Why us?",nav_cases:"Cases",nav_markets:"Markets",nav_team:"Team",nav_contact:"Contact",hero_badge:"Official Representative for Latin America",hero_t1:"INDUSTRIAL",hero_t2:"MINING",hero_t3:"MACHINERY",hero_sub:"Stone Extraction · Proven Technology · Since 1992",st_years:"Years",st_equip:"Equipment",st_prod:"Blocks/h",st_ctry:"LATAM Countries",h_cta1:"View Equipment",h_cta2:"Request Quote",scroll:"Scroll",s_founded:"Founded",s_cont:"Continents",s_lines:"Product lines",s_warranty:"Warranty",sec_p_lbl:"Our Equipment",sec_p_title:"MACHINES",sec_p_desc:"Russian-built. Proven on 4 continents. FOB delivery with installation.",up_photo:"Upload photo",mkb_sub:"Bar Machine — Block Extraction",mkb_desc:"Marble, granite, hard travertine (up to 100 MPa). Only 1 operator.",p9_sub:"Low-Bench Machine",p9_desc:"Soft travertine, limestone, tuff (up to 25–40 MPa). PCD diamond blades.",p7_sub:"Low-Bench Machine — Higher Capacity",p7_desc:"4 vertical saws for high-volume quarry extraction.",sp_power:"Power",sp_prod:"Productivity",sp_res:"Resistance",sp_weight:"Weight",sp_depth:"Cut depth",sp_temp:"Temperature",sp_speed:"Feed speed",sp_bv:"Vert. blade",sp_bh:"Horiz. blade",sp_sv:"Vert. saws",sp_sh:"Horiz. saws",p_price:"Price",btn_q:"Quote",install_note:"<strong>Installation & commissioning:</strong> 10% of price. Technical supervision and staff training. 12-month warranty.",sec_m_lbl:"Media Gallery",sec_m_title:"VIDEOS",sec_m_desc:"Upload photos and videos provided by the manufacturer.",tab_p:"Photos",tab_v:"Videos",up_add:"Add photos",up_hint:"Select one or more images",up_video:"Upload videos",sec_w_lbl:"Advantages",sec_w_title:"CHOOSE US?",w1t:"30+ years of experience",w1d:"Manufacturing since 1992 on 4 continents.",w2t:"Only 1 operator",w2d:"The MKB-11 runs with a single worker.",w3t:"High productivity",w3d:"Up to 800 blocks/hour.",w4t:"Worldwide delivery",w4d:"Export to all continents.",w5t:"Installation included",w5d:"10% covers commissioning and training.",w6t:"Warranty",w6d:"12-month warranty. Lifetime support.",sec_c_lbl:"International Presence",sec_c_title:"CASES",sec_c_desc:"Verified results from real field operations.",u_bl:"Blocks / hour",cs_ke:"Limestone 3–7 MPa",cc_su:"Sudan",cs_su:"Sandstone 20–25 MPa",cc_kz:"Kazakhstan",cs_kz:"Limestone 20–25 MPa",cc_tk:"Turkmenistan",cs_tk:"Limestone ~10 MPa",sec_mk_lbl:"Regional Coverage",sec_mk_title:"LATAM",sec_mk_desc:"Full Latin America coverage.",m_pe:"Peru",ms_pe:"Travertine, marble, limestone",m_co:"Colombia",ms_co:"Marble, granite",m_cl:"Chile",ms_cl:"Granite",m_mx:"Mexico",ms_mx:"Marble, onyx",m_ec:"Ecuador",ms_ec:"Marble",m_bo:"Bolivia",ms_bo:"Marble",m_ar:"Argentina",ms_ar:"Granite",m_br:"Brazil",ms_br:"Granite, marble",sta:"Active",stt:"Target",sec_t_lbl:"Our Team",sec_t_title:"WORK TEAM",sec_t_desc:"Russian management and LATAM representation.",t_note:"<strong>Space for team photos.</strong> Click to upload.",tr_dir:"General Director",tn_2:"Management",tr_own:"Owner / Co-founder",tr_lat:"Official LATAM Representative",tr_ag:"Commercial Agent",tn_future:"Coming soon",tr_future:"Team member",sec_ct_lbl:"Official LATAM Representative",sec_ct_title:"QUOTE",c_email:"Email",c_phone:"Factory phone",c_web:"Website",c_addr:"Location",c_addr_v:"Rezh, Sverdlovsk Region, Russia",c_cert:"Certified agent",c_cert_v:"N°0021 — Contract N°49",c_social:"Social media",f_name:"Full name",f_co:"Company",f_email:"Email",f_ctry:"Country",f_eq:"Equipment",f_stone:"Stone type",f_msg:"Message",f_sub:"Send Request",f_sel:"-- Select --",f_all:"All equipment",ft_sub:"Official Representative for Latin America",ft_desc:"Authorized distributor since 1992.",ft_nav:"Navigation",ft_ct:"Contact",ft_copy:"© 2025 Experimental Plant LATAM. All rights reserved.",ft_manu:"Manufacturer: "},
+ru:{lang_select:"Язык",nav_sub:"Представитель LATAM",nav_products:"Оборудование",nav_media:"Галерея",nav_why:"Почему мы?",nav_cases:"Кейсы",nav_markets:"Рынки",nav_team:"Команда",nav_contact:"Контакт",hero_badge:"Официальный представитель в Латинской Америке",hero_t1:"ПРОМЫШЛЕННОЕ",hero_t2:"ГОРНОЕ",hero_t3:"ОБОРУДОВАНИЕ",hero_sub:"Добыча Природного Камня · Проверенные Технологии · С 1992 года",st_years:"Лет опыта",st_equip:"Единицы техники",st_prod:"Блоков/час",st_ctry:"Страны LATAM",h_cta1:"Смотреть технику",h_cta2:"Запросить КП",scroll:"Вниз",s_founded:"Год основания",s_cont:"Континентов",s_lines:"Линейки продуктов",s_warranty:"Гарантия",sec_p_lbl:"Наше оборудование",sec_p_title:"КАТАЛОГ",sec_p_desc:"Производство в России. Эксплуатация на 4 континентах.",up_photo:"Загрузить фото",mkb_sub:"Баровая машина — добыча блоков",mkb_desc:"Мрамор, гранит и твёрдый травертин (до 100 МПа). Всего 1 оператор.",p9_sub:"Машина нижнего уступа",p9_desc:"Мягкий травертин, известняк, туф (до 25–40 МПа). Пилы PCD алмаз.",p7_sub:"Машина нижнего уступа — увеличенная производительность",p7_desc:"4 вертикальные пилы для высокого объёма добычи.",sp_power:"Мощность",sp_prod:"Производительность",sp_res:"Прочность",sp_weight:"Масса",sp_depth:"Глубина реза",sp_temp:"Температура",sp_speed:"Скорость подачи",sp_bv:"Верт. пила",sp_bh:"Гориз. пила",sp_sv:"Верт. пилы",sp_sh:"Гориз. пилы",p_price:"Цена",btn_q:"Запросить КП",install_note:"<strong>Монтаж и пуско-наладка:</strong> 10% от стоимости. Техническое руководство, запуск и обучение персонала. Гарантия 12 месяцев.",sec_m_lbl:"Мультимедиа галерея",sec_m_title:"ВИДЕО",sec_m_desc:"Загрузите фотографии и видео оборудования.",tab_p:"Фотографии",tab_v:"Видео",up_add:"Добавить фото",up_hint:"Выберите одно или несколько изображений",up_video:"Загрузить видео",sec_w_lbl:"Преимущества",sec_w_title:"ВЫБРАТЬ НАС?",w1t:"Более 30 лет опыта",w1d:"Производство с 1992 года на 4 континентах.",w2t:"Только 1 оператор",w2d:"МКБ-11 работает с одним сотрудником.",w3t:"Высокая производительность",w3d:"До 800 блоков/час с Prima.",w4t:"Поставки по всему миру",w4d:"Экспорт на все континенты.",w5t:"Монтаж включён",w5d:"10% стоимости — монтаж и обучение.",w6t:"Гарантия и поддержка",w6d:"Гарантия 12 месяцев. Сервис на весь срок.",sec_c_lbl:"Международное присутствие",sec_c_title:"КЕЙСЫ",sec_c_desc:"Результаты подтверждены производителем.",u_bl:"Блоков / час",cs_ke:"Известняк 3–7 МПа",cc_su:"Судан",cs_su:"Песчаник 20–25 МПа",cc_kz:"Казахстан",cs_kz:"Известняк 20–25 МПа",cc_tk:"Туркменистан",cs_tk:"Известняк ~10 МПа",sec_mk_lbl:"Региональный охват",sec_mk_title:"РЫНКИ LATAM",sec_mk_desc:"Охватываем всю Латинскую Америку.",m_pe:"Перу",ms_pe:"Травертин, мрамор, известняк",m_co:"Колумбия",ms_co:"Мрамор, гранит",m_cl:"Чили",ms_cl:"Гранит",m_mx:"Мексика",ms_mx:"Мрамор, оникс",m_ec:"Эквадор",ms_ec:"Мрамор",m_bo:"Боливия",ms_bo:"Мрамор",m_ar:"Аргентина",ms_ar:"Гранит",m_br:"Бразилия",ms_br:"Гранит, мрамор",sta:"Активен",stt:"Целевой",sec_t_lbl:"Наша команда",sec_t_title:"КОМАНДА",sec_t_desc:"Руководство в России и представительство в Латинской Америке.",t_note:"<strong>Место для фото команды.</strong> Нажмите чтобы загрузить.",tr_dir:"Генеральный директор",tn_2:"Руководство",tr_own:"Владелец / Соучредитель",tr_lat:"Официальный представитель LATAM",tr_ag:"Коммерческий агент",tn_future:"Скоро",tr_future:"Участник команды",sec_ct_lbl:"Официальный представитель LATAM",sec_ct_title:"КП",c_email:"Электронная почта",c_phone:"Телефон завода",c_web:"Официальный сайт",c_addr:"Адрес",c_addr_v:"г. Реж, Свердловская область, Россия",c_cert:"Сертификат агента",c_cert_v:"№0021 — Договор №49",c_social:"Социальные сети",f_name:"Полное имя",f_co:"Компания",f_email:"Email",f_ctry:"Страна",f_eq:"Интересующее оборудование",f_stone:"Тип камня",f_msg:"Сообщение",f_sub:"Отправить запрос",f_sel:"-- Выбрать --",f_all:"Всё оборудование",ft_sub:"Официальный представитель в Латинской Америке",ft_desc:"Авторизованный дистрибьютор НПО «Экспериментальный завод» с 1992 г.",ft_nav:"Навигация",ft_ct:"Контакты",ft_copy:"© 2025 Experimental Plant LATAM. Все права защищены.",ft_manu:"Производитель: "}};
+
+let lang='es';
+function setLang(l){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b=>{if(b.textContent.trim().toLowerCase()===l)b.classList.add('active');});
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n');if(T[l][k]!==undefined)el.innerHTML=T[l][k];});
+  document.documentElement.lang=l;
+  document.body.classList.toggle('lang-ru',l==='ru');
+}
+function toggleMenu(){document.getElementById('mobile-menu').classList.toggle('open');}
+function switchTab(e,tab){
+  document.querySelectorAll('.m-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.media-panel').forEach(p=>p.classList.remove('active'));
+  e.target.classList.add('active');
+  document.getElementById('panel-'+tab).classList.add('active');
+}
+function loadProdPhoto(inp,wrapId){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{const w=document.getElementById(wrapId);w.innerHTML=`<img src="${e.target.result}" style="width:100%;height:100%;object-fit:cover;display:block;cursor:pointer;" onclick="openLb('${e.target.result}')"/>`;};
+  r.readAsDataURL(f);
+}
+function addPhotos(inp){
+  const grid=document.getElementById('photo-grid');
+  Array.from(inp.files).forEach(f=>{
+    const r=new FileReader();
+    r.onload=e=>{
+      const d=document.createElement('div');d.className='photo-item';
+      d.innerHTML=`<img src="${e.target.result}" alt=""/><div class="photo-ov"><i class="fas fa-expand"></i></div>`;
+      d.querySelector('img').onclick=()=>openLb(e.target.result);
+      grid.insertBefore(d,grid.firstChild);
+    };r.readAsDataURL(f);
+  });
+}
+function addVideos(inp){
+  const grid=document.getElementById('video-grid');
+  Array.from(inp.files).forEach(f=>{
+    const url=URL.createObjectURL(f);
+    const d=document.createElement('div');d.className='video-item';
+    d.innerHTML=`<video src="${url}" controls></video>`;
+    grid.insertBefore(d,grid.firstChild);
+  });
+}
+function loadTeamPhoto(inp,n){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const ph=inp.closest('.t-photo-ph');
+    const img=document.createElement('img');img.src=e.target.result;img.className='t-photo';
+    const card=ph.closest('.team-card');if(card)card.classList.remove('t-empty');
+    ph.replaceWith(img);
+  };r.readAsDataURL(f);
+}
+function openLb(src){document.getElementById('lb-img').src=src;document.getElementById('lightbox').classList.add('open');}
+function closeLb(){document.getElementById('lightbox').classList.remove('open');}
+function sendForm(e){
+  e.preventDefault();
+  const btn=e.target.querySelector('button[type=submit]');const orig=btn.innerHTML;
+  const msgs={es:'¡Solicitud enviada! ✓',pt:'Solicitação enviada! ✓',en:'Request sent! ✓',ru:'Запрос отправлен! ✓'};
+  btn.innerHTML=msgs[lang]||msgs.es;btn.style.background='#008040';
+  setTimeout(()=>{btn.innerHTML=orig;btn.style.background='';},3500);
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.08});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+window.addEventListener('scroll',()=>{document.querySelector('nav').style.boxShadow=window.scrollY>60?'0 4px 24px rgba(26,96,160,0.35)':'0 2px 20px rgba(26,96,160,0.25)';});
+</script>
+</body>
+</html>
